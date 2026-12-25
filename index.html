@@ -662,49 +662,6 @@
       padding-top: 3px;
     }
 
-    /* Social Proof */
-    .proof-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .proof-card {
-      padding: 20px 22px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .proof-card.slot {
-      border-style: dashed;
-      border-color: rgba(148, 163, 184, 0.24);
-      background: rgba(12, 17, 24, 0.55);
-    }
-
-    .proof-label {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--neon-green);
-      margin-bottom: 8px;
-    }
-
-    .proof-card.slot .proof-label {
-      color: var(--neon-blue);
-    }
-
-    .proof-text {
-      font-size: 0.95rem;
-      color: var(--text-soft);
-      line-height: 1.65;
-    }
-
-    .proof-card.slot .proof-text {
-      color: var(--muted);
-    }
-
     /* Stand-Out Price Box */
     .price-box {
       position: relative;
@@ -929,13 +886,8 @@
         min-width: 250px;
       }
 
-      .compare-grid,
-      .proof-grid {
+      .compare-grid {
         grid-template-columns: 1fr 1fr;
-      }
-
-      .proof-card.wide {
-        grid-column: 1 / -1;
       }
 
       .product-showcase {
@@ -1078,36 +1030,7 @@
 
     <div class="divider"></div>
 
-    <!-- 4. SOCIAL PROOF -->
-    <section id="bukti" class="reveal">
-      <div class="eyebrow">bukti nyata, bukan ngarang</div>
-      <h2>Progres jujur di balik layar</h2>
-
-      <div class="proof-grid">
-        <div class="proof-card wide">
-          <div class="proof-label">Progres Gua Sendiri</div>
-          <div class="proof-text">
-            Dari yang awalnya cuma nonton teori dan bingung mau mulai dari mana, sekarang toko digital gua di Lynk.id udah jalan, tampilan rapi, produk udah kepajang, dan halaman ini sendiri gua bangun buat mulai beneran jualan — bukan wacana doang.
-          </div>
-        </div>
-        <div class="proof-card slot">
-          <div class="proof-label">Slot Bukti #1</div>
-          <div class="proof-text">
-            [Taruh screenshot testimoni pembeli / chat asli atau progres hari ke-1 sampai ke-7 di sini.]
-          </div>
-        </div>
-        <div class="proof-card slot">
-          <div class="proof-label">Slot Bukti #2</div>
-          <div class="proof-text">
-            [Taruh screenshot dashboard order / notifikasi pecah telor pertama lu di sini.]
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="divider"></div>
-
-    <!-- 5. SOLUSI & VISUAL PRODUK -->
+    <!-- 4. SOLUSI & VISUAL PRODUK -->
     <section id="solusi" class="reveal">
       <div class="eyebrow">solusi yang gua bagi</div>
 
@@ -1175,7 +1098,7 @@
 
     <div class="divider"></div>
 
-    <!-- 6. FAQ JUJUR -->
+    <!-- 5. FAQ JUJUR -->
     <section id="faq" class="reveal">
       <div class="eyebrow">faq jujur</div>
       <h2>Yang biasanya bikin ragu</h2>
@@ -1233,7 +1156,7 @@
 
     <div class="divider"></div>
 
-    <!-- 7. PENUTUP -->
+    <!-- 6. PENUTUP -->
     <section class="closing reveal" id="penutup">
       <p>Lu bisa tutup halaman ini dan besok semuanya sama aja. Atau mulai hari ini, dan 7 hari lagi lu udah punya jawaban sendiri. Pilihan di lu.</p>
       <a href="https://lynk.id/otwfinancialfreedom" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
