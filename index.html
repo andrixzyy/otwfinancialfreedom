@@ -55,15 +55,15 @@
       content: "";
       position: fixed;
       inset: 0;
-      background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+      background-image: radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, #000 30%, transparent 100%);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Subtle top atmospheric wash (not a loud blurry blob) */
+    /* Top atmospheric wash */
     body::after {
       content: "";
       position: fixed;
@@ -71,25 +71,25 @@
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 960px;
-      height: 420px;
-      background: radial-gradient(ellipse at 50% -10%, rgba(29, 242, 156, 0.08), rgba(56, 189, 248, 0.04) 45%, transparent 72%);
+      max-width: 900px;
+      height: 360px;
+      background: radial-gradient(ellipse at 50% -15%, rgba(29, 242, 156, 0.065), rgba(56, 189, 248, 0.03) 45%, transparent 72%);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Top Bar */
+    /* Minimal Top Bar */
     .topbar {
       position: relative;
       z-index: 10;
       border-bottom: 1px solid var(--border);
-      background: rgba(7, 10, 15, 0.65);
+      background: rgba(7, 10, 15, 0.72);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
 
     .topbar-inner {
-      max-width: 720px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 16px 20px;
       display: flex;
@@ -111,17 +111,17 @@
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--neon-green);
-      box-shadow: 0 0 10px rgba(29, 242, 156, 0.7);
+      box-shadow: 0 0 8px rgba(29, 242, 156, 0.65);
       flex-shrink: 0;
     }
 
     .topbar-note {
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
@@ -130,13 +130,13 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 720px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
     section {
-      padding: 72px 0;
+      padding: 76px 0;
     }
 
     .divider {
@@ -150,7 +150,7 @@
       align-items: center;
       gap: 8px;
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -160,16 +160,16 @@
 
     .eyebrow::before {
       content: "";
-      width: 16px;
+      width: 14px;
       height: 1px;
       background: var(--neon-blue);
       opacity: 0.7;
     }
 
     h2 {
-      font-size: clamp(1.65rem, 5.2vw, 2.25rem);
+      font-size: clamp(1.6rem, 5vw, 2.15rem);
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.22;
       letter-spacing: -0.03em;
       color: var(--text);
       margin-bottom: 24px;
@@ -177,7 +177,7 @@
 
     /* Hero */
     .hero {
-      min-height: calc(100svh - 58px);
+      min-height: calc(100svh - 56px);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -187,21 +187,20 @@
     .hero-tag {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
       width: fit-content;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 6px;
       font-family: var(--mono);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 500;
       color: var(--neon-green);
-      background: rgba(29, 242, 156, 0.06);
-      border: 1px solid rgba(29, 242, 156, 0.22);
+      background: rgba(29, 242, 156, 0.05);
+      border: 1px solid rgba(29, 242, 156, 0.2);
       margin-bottom: 28px;
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 8.8vw, 4rem);
+      font-size: clamp(2.45rem, 8.6vw, 3.85rem);
       font-weight: 800;
       line-height: 1.08;
       letter-spacing: -0.04em;
@@ -216,9 +215,9 @@
     }
 
     .hero-sub {
-      font-size: clamp(1.05rem, 3.2vw, 1.2rem);
+      font-size: clamp(1.04rem, 3vw, 1.18rem);
       color: var(--muted);
-      max-width: 560px;
+      max-width: 540px;
       margin-bottom: 38px;
       line-height: 1.72;
     }
@@ -240,7 +239,7 @@
       padding: 15px 26px;
       border-radius: 10px;
       font-family: var(--sans);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       text-decoration: none;
@@ -254,31 +253,31 @@
     }
 
     .btn-ghost {
-      background: rgba(56, 189, 248, 0.05);
+      background: transparent;
       color: var(--text);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid var(--border-strong);
     }
 
     .btn-ghost:hover {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: rgba(56, 189, 248, 0.6);
+      background: rgba(56, 189, 248, 0.08);
+      border-color: rgba(56, 189, 248, 0.5);
       transform: translateY(-2px);
     }
 
     .btn-primary {
       background: var(--grad);
       color: #031015;
-      box-shadow: 0 8px 28px rgba(29, 242, 156, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 26px rgba(29, 242, 156, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 36px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 12px 34px rgba(56, 189, 248, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .btn svg {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
       transition: transform 0.18s ease;
     }
@@ -295,17 +294,17 @@
     .story-grid {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-bottom: 28px;
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .story-card {
       position: relative;
-      padding: 22px 24px 22px 58px;
-      border-radius: 12px;
+      padding: 20px 22px 20px 54px;
+      border-radius: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 1.06rem;
+      font-size: 1.03rem;
       color: var(--text-soft);
       line-height: 1.65;
     }
@@ -313,17 +312,17 @@
     .story-card::before {
       content: attr(data-index);
       position: absolute;
-      left: 22px;
-      top: 25px;
+      left: 20px;
+      top: 23px;
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--neon-blue);
     }
 
     .story-card.highlight {
-      border-color: rgba(29, 242, 156, 0.24);
-      background: linear-gradient(180deg, rgba(29, 242, 156, 0.04), var(--surface));
+      border-color: rgba(29, 242, 156, 0.22);
+      background: linear-gradient(180deg, rgba(29, 242, 156, 0.035), var(--surface));
       color: var(--text);
       font-weight: 600;
     }
@@ -334,19 +333,18 @@
 
     /* Terminal honesty log */
     .terminal {
-      border-radius: 12px;
+      border-radius: 10px;
       background: #080c12;
       border: 1px solid var(--border-strong);
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
     .terminal-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 16px;
-      background: rgba(255, 255, 255, 0.025);
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.02);
       border-bottom: 1px solid var(--border);
     }
 
@@ -357,22 +355,22 @@
     }
 
     .terminal-dots span {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: rgba(148, 163, 184, 0.25);
+      background: rgba(148, 163, 184, 0.22);
     }
 
     .terminal-title {
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: var(--muted);
     }
 
     .terminal-body {
-      padding: 20px;
+      padding: 18px 20px;
       font-family: var(--mono);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       line-height: 1.85;
       color: var(--text-soft);
       overflow-x: auto;
@@ -381,12 +379,12 @@
     .log-row {
       display: flex;
       gap: 10px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .log-key {
       color: var(--neon-blue);
-      min-width: 112px;
+      min-width: 96px;
       flex-shrink: 0;
     }
 
@@ -404,7 +402,7 @@
       border-top: 1px dashed var(--border-strong);
       color: var(--muted);
       font-family: var(--sans);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       line-height: 1.65;
     }
 
@@ -415,14 +413,14 @@
 
     /* Turning Point */
     .turning-box {
-      padding: 30px 26px;
-      border-radius: 14px;
-      background: linear-gradient(155deg, rgba(29, 242, 156, 0.06), rgba(12, 17, 24, 0.95) 60%);
-      border: 1px solid rgba(29, 242, 156, 0.25);
-      font-size: clamp(1.08rem, 3.2vw, 1.2rem);
+      padding: 26px 24px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, rgba(29, 242, 156, 0.05), rgba(12, 17, 24, 0.96) 60%);
+      border: 1px solid rgba(29, 242, 156, 0.22);
+      font-size: clamp(1.06rem, 3vw, 1.16rem);
       color: var(--text);
       line-height: 1.72;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .compare-grid {
@@ -432,23 +430,20 @@
     }
 
     .compare-card {
-      padding: 20px 22px;
-      border-radius: 12px;
+      padding: 18px 20px;
+      border-radius: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
     }
 
     .compare-card.player {
-      border-color: rgba(29, 242, 156, 0.28);
-      background: rgba(29, 242, 156, 0.035);
+      border-color: rgba(29, 242, 156, 0.24);
+      background: rgba(29, 242, 156, 0.03);
     }
 
     .compare-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
       font-family: var(--mono);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -467,8 +462,8 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      font-size: 0.95rem;
+      gap: 6px;
+      font-size: 0.93rem;
       color: var(--text-soft);
     }
 
@@ -495,91 +490,89 @@
     /* Product & Benefit Cards */
     .product-sub {
       color: var(--muted);
-      font-size: 1.05rem;
-      margin-top: -12px;
-      margin-bottom: 28px;
+      font-size: 1.02rem;
+      margin-top: -14px;
+      margin-bottom: 26px;
     }
 
     .benefit-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 32px;
+      gap: 10px;
+      margin-bottom: 28px;
     }
 
     .benefit-card {
       display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 14px;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
       align-items: start;
-      padding: 20px 22px;
-      border-radius: 12px;
+      padding: 18px 20px;
+      border-radius: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease;
     }
 
     .benefit-card:hover {
       border-color: var(--border-strong);
-      transform: translateY(-2px);
     }
 
     .benefit-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
       font-family: var(--mono);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--neon-green);
-      background: rgba(29, 242, 156, 0.07);
-      border: 1px solid rgba(29, 242, 156, 0.2);
+      background: rgba(29, 242, 156, 0.06);
+      border: 1px solid rgba(29, 242, 156, 0.18);
     }
 
     .benefit-text {
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--text-soft);
       line-height: 1.6;
-      padding-top: 4px;
+      padding-top: 3px;
     }
 
     /* Price Box */
     .price-box {
       position: relative;
-      padding: 36px 26px;
-      border-radius: 16px;
+      padding: 36px 26px 32px;
+      border-radius: 14px;
       background: linear-gradient(180deg, var(--surface-elevated), #090e16);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.24);
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
 
     .price-box::before {
       content: "";
       position: absolute;
       top: -1px;
-      left: 20%;
-      right: 20%;
+      left: 22%;
+      right: 22%;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--neon-green), var(--neon-blue), transparent);
     }
 
     .price-old {
       font-family: var(--mono);
-      font-size: 1rem;
+      font-size: 0.96rem;
       color: var(--muted);
       text-decoration: line-through;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .price-new {
-      font-size: clamp(2.5rem, 9vw, 3.4rem);
+      font-size: clamp(2.5rem, 9vw, 3.3rem);
       font-weight: 800;
       letter-spacing: -0.04em;
-      line-height: 1.05;
+      line-height: 1.06;
       background: var(--grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -588,10 +581,18 @@
 
     .price-note {
       font-family: var(--mono);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 500;
       color: var(--neon-green);
-      margin: 12px 0 28px;
+      margin: 10px 0 14px;
+    }
+
+    .price-reassure {
+      max-width: 460px;
+      margin: 0 auto 26px;
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.68;
     }
 
     /* FAQ */
@@ -602,7 +603,7 @@
     }
 
     .faq-item {
-      border-radius: 12px;
+      border-radius: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
       transition: border-color 0.2s ease;
@@ -618,12 +619,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      padding: 20px 22px;
+      padding: 18px 20px;
       background: transparent;
       border: none;
       color: var(--text);
       font-family: var(--sans);
-      font-size: 1.04rem;
+      font-size: 1rem;
       font-weight: 700;
       text-align: left;
       cursor: pointer;
@@ -631,8 +632,8 @@
 
     .faq-icon {
       position: relative;
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
     }
 
@@ -642,18 +643,18 @@
       position: absolute;
       background: var(--neon-green);
       border-radius: 2px;
-      transition: transform 0.22s ease, opacity 0.22s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
     .faq-icon::before {
-      top: 8px;
+      top: 7px;
       left: 1px;
       right: 1px;
       height: 2px;
     }
 
     .faq-icon::after {
-      left: 8px;
+      left: 7px;
       top: 1px;
       bottom: 1px;
       width: 2px;
@@ -667,16 +668,16 @@
     .faq-a {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.25s ease;
+      transition: grid-template-rows 0.24s ease;
     }
 
     .faq-a-inner {
       overflow: hidden;
-      padding: 0 22px;
+      padding: 0 20px;
       color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.7;
-      transition: padding 0.25s ease;
+      font-size: 0.95rem;
+      line-height: 1.72;
+      transition: padding 0.24s ease;
     }
 
     .faq-item.open .faq-a {
@@ -684,22 +685,22 @@
     }
 
     .faq-item.open .faq-a-inner {
-      padding: 0 22px 20px;
+      padding: 0 20px 18px;
     }
 
     /* Closing */
     .closing {
       text-align: center;
-      padding: 80px 0 64px;
+      padding: 84px 0 68px;
     }
 
     .closing p {
-      font-size: clamp(1.22rem, 4.2vw, 1.55rem);
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
       font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.48;
-      max-width: 580px;
-      margin: 0 auto 32px;
+      line-height: 1.5;
+      max-width: 560px;
+      margin: 0 auto 30px;
       color: var(--text);
     }
 
@@ -707,15 +708,15 @@
       border-top: 1px solid var(--border);
       padding: 28px 0 48px;
       text-align: center;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
     /* Subtle reveal animation */
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(14px);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.in-view {
@@ -727,7 +728,7 @@
       .hero-actions .btn,
       .closing .btn {
         width: auto;
-        min-width: 260px;
+        min-width: 250px;
       }
 
       .compare-grid {
@@ -892,7 +893,8 @@
       <div class="price-box">
         <div class="price-old">Rp350.000</div>
         <div class="price-new">Rp147.000</div>
-        <div class="price-note">sekali bayar, akses selamanya</div>
+        <div class="price-note">sekali bayar, akses selamanya &middot; ~Rp21.000/hari buat 7 hari</div>
+        <p class="price-reassure">Lebih murah dari sekali nongkrong rame-rame atau beli game yang paling ujungnya cuma didiemin. Bedanya, ini ngajarin lu cara bikin produk yang bisa lu jual berkali-kali.</p>
         <a href="https://lynk.id/otwfinancialfreedom" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
           <span>Gua Mau Mulai Sekarang</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -908,41 +910,53 @@
     <!-- 5. FAQ JUJUR -->
     <section id="faq" class="reveal">
       <div class="eyebrow">faq jujur</div>
-      <h2>Mungkin lu masih kepikiran ini</h2>
+      <h2>Yang biasanya bikin ragu</h2>
 
       <div class="faq-list">
         <div class="faq-item open">
           <button class="faq-q" type="button" aria-expanded="true">
-            <span>Ini scam nggak sih?</span>
+            <span>Rp147.000 itu worth it nggak sih?</span>
             <span class="faq-icon" aria-hidden="true"></span>
           </button>
           <div class="faq-a">
             <div class="faq-a-inner">
-              Bukan. Kelas resmi yang udah dipake ribuan orang. Ragu? Mulai dari yang gratis dulu di halaman gua.
+              Gua jujur aja: kalau lu cuma beli terus didiemin di folder download, ya jelas rugi. Tapi kalau lu beneran ikutin langkahnya 7 hari, modalnya setara ~Rp21.000 sehari buat belajar cara bikin dan jual produk digital yang nggak ada batas stoknya. Sekali pecah telor satu-dua penjualan aja, modal lu udah balik.
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q" type="button" aria-expanded="false">
-            <span>Gua gaptek, bisa ngikut?</span>
+            <span>Kalo gua udah ikutin tapi belum hasil gimana?</span>
             <span class="faq-icon" aria-hidden="true"></span>
           </button>
           <div class="faq-a">
             <div class="faq-a-inner">
-              Bisa. Materinya emang dibuat buat yang baru mulai, bukan buat yang udah jago.
+              Nggak ada yang bisa janjiin lu langsung kaya di hari ke-7 — yang ngomong gitu biasanya nipu. Yang pasti lu punya setelah 7 hari adalah produk jadi, alur jualan yang jelas, dan nggak lagi cuma muter-muter di kepala. Kalaupun belum laku di minggu pertama, lu udah tau persis bagian mana yang perlu dibenerin, bukan nebak-nebak dari nol lagi.
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q" type="button" aria-expanded="false">
-            <span>Kalo nggak cocok gimana?</span>
+            <span>Ini scam atau kelas abal-abal nggak?</span>
             <span class="faq-icon" aria-hidden="true"></span>
           </button>
           <div class="faq-a">
             <div class="faq-a-inner">
-              Coba 7 harinya dulu. Kalo nggak nambah ilmu, itu PR buat gua juga.
+              Ini kelas resmi yang udah dipake ribuan orang, bukan grup nggak jelas atau skema cepat kaya. Kalo lu masih ragu buat keluar duit sekarang, santai aja — nggak ada paksaan. Mulai dulu dari konten atau produk gratis yang ada di halaman gua, baru putusin sendiri.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>Gua gaptek banget, emang bisa ngikut?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Materinya emang disusun buat orang yang baru mulai dari nol, bukan buat yang udah jago coding atau desain. Langkahnya dipecah harian, jadi lu nggak bakal keteteran bingung harus mulai dari mana.
             </div>
           </div>
         </div>
