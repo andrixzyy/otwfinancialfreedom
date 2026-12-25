@@ -1099,7 +1099,7 @@
   <script>
     const faqButtons = document.querySelectorAll('.faq-q');
     faqButtons.forEach((btn) => {
-      btn.addEventListener('click', => {
+      btn.addEventListener('click', () => {
         const item = btn.closest('.faq-item');
         const isOpen = item.classList.toggle('open');
         btn.setAttribute('aria-expanded', String(isOpen));
