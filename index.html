@@ -484,7 +484,7 @@
       flex-shrink: 0;
     }
 
-    /* Product Showcase + 3D CSS Book Mockup */
+    /* Product Showcase + 3D Mockup Image */
     .product-showcase {
       display: grid;
       grid-template-columns: 1fr;
@@ -500,93 +500,23 @@
     .mockup-stage {
       display: flex;
       justify-content: center;
-      perspective: 900px;
-      padding: 10px 0;
+      align-items: center;
     }
 
-    .book-3d {
-      position: relative;
-      width: 190px;
-      height: 256px;
-      transform: rotateY(-18deg) rotateX(6deg);
-      transform-style: preserve-3d;
-      transition: transform 0.35s ease;
-    }
-
-    .book-3d:hover {
-      transform: rotateY(-10deg) rotateX(3deg) translateY(-4px);
-    }
-
-    .book-cover {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 4px 10px 10px 4px;
-      padding: 22px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 42%),
-        linear-gradient(165deg, #111c2b 0%, #070c14 100%);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      box-shadow:
-        -12px 16px 32px rgba(0, 0, 0, 0.6),
-        inset 3px 0 0 rgba(29, 242, 156, 0.45);
-    }
-
-    .book-cover::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: -8px;
-      width: 8px;
-      height: 100%;
-      border-radius: 0 3px 3px 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        #cbd5e1 0px,
-        #cbd5e1 2px,
-        #94a3b8 2px,
-        #94a3b8 3px
-      );
-      transform: rotateY(90deg) translateZ(4px);
-      transform-origin: left;
-      opacity: 0.35;
-    }
-
-    .book-kicker {
-      font-family: var(--mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--neon-green);
-    }
-
-    .book-title {
-      font-size: 1.22rem;
-      font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.03em;
-      color: var(--text);
-    }
-
-    .book-title span {
+    .ebook-img {
       display: block;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      width: 100%;
+      max-width: 230px;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(29, 242, 156, 0.2);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
     }
 
-    .book-meta {
-      padding-top: 12px;
-      border-top: 1px solid rgba(226, 232, 240, 0.12);
-      font-family: var(--mono);
-      font-size: 0.66rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
+    .ebook-img:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 52px rgba(29, 242, 156, 0.14);
     }
 
     .product-intro h2 {
@@ -908,7 +838,7 @@
       }
 
       .btn,
-      .book-3d,
+      .ebook-img,
       .benefit-card,
       .faq-a,
       .faq-a-inner,
@@ -1036,19 +966,12 @@
 
       <div class="product-showcase">
         <div class="mockup-stage">
-          <div class="book-3d" aria-hidden="true">
-            <div class="book-cover">
-              <div class="book-kicker">Panduan Praktek</div>
-              <div class="book-title">
-                7 Hari Jago Jualan
-                <span>Produk Digital</span>
-              </div>
-              <div class="book-meta">
-                <span>Edisi Praktek</span>
-                <span>Akses Selamanya</span>
-              </div>
-            </div>
-          </div>
+          <img
+            src="ebook-7-hari-jago-jualan.png"
+            alt="Mockup Ebook 7 Hari Jago Jualan Produk Digital — Panduan Praktek, Bukan Teori"
+            class="ebook-img"
+            loading="lazy"
+          />
         </div>
 
         <div class="product-intro">
