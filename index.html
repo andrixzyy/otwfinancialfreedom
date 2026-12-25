@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 Hari Jago Jualan Produk Digital — OTW Financial Freedom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060a11;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --neon-green: #22f59e;
+      --neon-blue: #38bdf8;
+      --grad: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Neon Glows */
+    .glow {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow-green {
+      top: -100px;
+      left: -80px;
+      background: var(--neon-green);
+    }
+    .glow-blue {
+      bottom: 80px;
+      right: -100px;
+      background: var(--neon-blue);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 72px 0 48px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--neon-green);
+      background: rgba(34, 245, 158, 0.1);
+      border: 1px solid rgba(34, 245, 158, 0.3);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 8vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--muted);
+      margin-bottom: 36px;
+      max-width: 560px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px 26px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(56, 189, 248, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--grad);
+      color: #041016;
+      box-shadow: 0 0 28px rgba(34, 245, 158, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 38px rgba(56, 189, 248, 0.42);
+    }
+
+    /* Section Labels */
+    .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 5.5vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    /* Masalah Mereka */
+    .story-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .story-line {
+      padding: 22px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--neon-blue);
+      font-size: 1.1rem;
+      color: #e2e8f0;
+    }
+
+    .story-line:last-child {
+      border-left-color: var(--neon-green);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Titik Balik */
+    .turning-box {
+      padding: 28px 24px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(34, 245, 158, 0.08), rgba(56, 189, 248, 0.06));
+      border: 1px solid rgba(34, 245, 158, 0.3);
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    /* Solusi & Cards */
+    .product-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-top: -12px;
+      margin-bottom: 28px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 1.05rem;
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Price Box */
+    .price-box {
+      padding: 32px 24px;
+      border-radius: 22px;
+      background: #0b1222;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      text-align: center;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .price-old {
+      font-size: 1.15rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+
+    .price-new {
+      font-size: clamp(2.4rem, 9vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+
+    .price-note {
+      font-size: 0.95rem;
+      color: var(--neon-green);
+      font-weight: 600;
+      margin: 8px 0 24px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-toggle {
+      font-size: 1.25rem;
+      color: var(--neon-green);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-toggle {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease, padding 0.25s ease;
+      padding: 0 20px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 180px;
+      padding: 0 20px 18px;
+    }
+
+    /* Closing */
+    .closing {
+      text-align: center;
+      padding: 72px 0 56px;
+    }
+
+    .closing p {
+      font-size: clamp(1.25rem, 4.5vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 32px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Subtle divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    @media (min-width: 600px) {
+      .btn {
+        width: auto;
+        min-width: 260px;
+      }
+      .price-box .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow glow-green"></div>
+  <div class="glow glow-blue"></div>
+
+  <main class="container">
+    <!-- 1. HERO -->
+    <header class="hero">
+      <div class="badge">👋 Cerita jujur, bukan iklan TV</div>
+      <h1>Skill lu ada.<br /><span>Duitnya mana?</span></h1>
+      <p>Gua dulu juga gitu — jago ini-itu tapi dompet tetep tipis. Ternyata masalahnya bukan di skill lu. Lu cuma belum tau cara jualnya.</p>
+      <a href="#masalah" class="btn btn-ghost">Liat Dulu Ceritanya ↓</a>
+    </header>
+
+    <div class="divider"></div>
+
+    <!-- 2. MASALAH MEREKA -->
+    <section id="masalah">
+      <div class="label">Jujur-jujuran dulu</div>
+      <h2>Pernah ngerasa kayak gini nggak?</h2>
+      <div class="story-stack">
+        <div class="story-line">
+          Lu pernah nggak: udah bikin karya, udah belajar ini-itu, tapi yang ngeliat cuma temen sekelas?
+        </div>
+        <div class="story-line">
+          Lu scroll liat orang seumuran lu pamer cuan, terus mikir &ldquo;kok bisa ya?&rdquo; — sambil tutup HP lagi.
+        </div>
+        <div class="story-line">
+          Masalahnya bukan lu males. Nggak ada yang pernah ngasih tau caranya mulai dari nol.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TITIK BALIK KITA -->
+    <section id="titik-balik">
+      <div class="label">Titik baliknya</div>
+      <div class="turning-box">
+        Gua juga pernah di posisi itu. Sampai gua nemu satu pola: yang cuan itu bukan yang paling jago, tapi yang paling dulu mulai jualan. Jadi gua rangkum caranya, biar lu nggak perlu trial-error kayak gua.
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 4. SOLUSI DARI KITA -->
+    <section id="solusi">
+      <div class="label">Solusi yang gua bagi</div>
+      <h2>7 Hari Jago Jualan Produk Digital</h2>
+      <p class="product-sub">Panduan praktek, bukan teori.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <div>7 hari, bukan 7 bulan. Langsung praktek, nggak ada teori bertele-tele.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📱</div>
+          <div>Modal HP doang cukup. Nggak perlu laptop dewa atau modal jutaan.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <div>Nggak jalan sendirian. Ada langkah harian yang jelas, tinggal ikutin.</div>
+        </div>
+      </div>
+
+      <div class="price-box">
+        <div class="price-old">Rp350.000</div>
+        <div class="price-new">Rp147.000</div>
+        <div class="price-note">sekali bayar, akses selamanya</div>
+        <a href="https://lynk.id/otwfinancialfreedom" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Gua Mau Mulai Sekarang →</a>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 5. FAQ JUJUR -->
+    <section id="faq">
+      <div class="label">FAQ jujur</div>
+      <h2>Mungkin lu masih kepikiran ini</h2>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" type="button">
+            <span>Ini scam nggak sih?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-a">
+            Bukan. Kelas resmi yang udah dipake ribuan orang. Ragu? Mulai dari yang gratis dulu di halaman gua.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>Gua gaptek, bisa ngikut?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-a">
+            Bisa. Materinya emang dibuat buat yang baru mulai, bukan buat yang udah jago.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>Kalo nggak cocok gimana?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-a">
+            Coba 7 harinya dulu. Kalo nggak nambah ilmu, itu PR buat gua juga.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 6. PENUTUP -->
+    <section class="closing" id="penutup">
+      <p>Lu bisa tutup halaman ini dan besok semuanya sama aja. Atau mulai hari ini, dan 7 hari lagi lu udah punya jawaban sendiri. Pilihan di lu.</p>
+      <a href="https://lynk.id/otwfinancialfreedom" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Gua Mau Mulai Sekarang →</a>
+    </section>
+
+    <footer>
+      Dibikin sama mahasiswa biasa yang lagi belajar jualan — sama kayak lu.
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('.faq-q').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        item.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>
