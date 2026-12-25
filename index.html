@@ -969,7 +969,7 @@
           <img
             src="ebook-7-hari-jago-jualan.png"
             alt="Mockup Ebook 7 Hari Jago Jualan Produk Digital — Panduan Praktek, Bukan Teori"
-            class="ebook-7-hari-jago-jualan.png"
+            class="ebook-img"
             loading="lazy"
           />
         </div>
@@ -1099,7 +1099,7 @@
   <script>
     const faqButtons = document.querySelectorAll('.faq-q');
     faqButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', => {
         const item = btn.closest('.faq-item');
         const isOpen = item.classList.toggle('open');
         btn.setAttribute('aria-expanded', String(isOpen));
