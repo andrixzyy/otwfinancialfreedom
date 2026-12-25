@@ -3,29 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Skill lu ada. Duitnya mana? Panduan praktek 7 hari mulai jualan produk digital dari nol." />
   <title>Skill lu ada. Duitnya mana? — 7 Hari Jago Jualan Produk Digital</title>
-  <meta name="description" content="Cerita jujur soal ide 100 tapi aksi 0, jebakan nonton motivasi doang, dan cara mulai jualan produk digital dalam 7 hari." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #05080f;
-      --surface: #0b111e;
-      --surface-2: #10192c;
-      --line: rgba(148, 163, 184, 0.14);
-      --line-strong: rgba(148, 163, 184, 0.26);
-      --text: #f3f6fb;
+      --bg: #070a0f;
+      --surface: #0c1118;
+      --surface-elevated: #101722;
+      --border: rgba(226, 232, 240, 0.08);
+      --border-strong: rgba(226, 232, 240, 0.14);
+      --text: #f1f5f9;
       --text-soft: #cbd5e1;
-      --muted: #8a9ab0;
-      --green: #1df29c;
-      --blue: #38bdf8;
-      --grad: linear-gradient(120deg, var(--green), var(--blue));
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-      --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --muted: #8b9bb0;
+      --neon-green: #1df29c;
+      --neon-blue: #38bdf8;
+      --danger: #f87171;
+      --grad: linear-gradient(125deg, var(--neon-green), var(--neon-blue));
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -34,19 +37,20 @@
     html {
       scroll-behavior: smooth;
       background-color: var(--bg);
+      color-scheme: dark;
     }
 
     body {
       font-family: var(--sans);
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.72;
+      line-height: 1.7;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      position: relative;
+      text-rendering: optimizeLegibility;
     }
 
-    /* Subtle engineering dot-grid + vignette */
+    /* Engineering dot-grid backdrop */
     body::before {
       content: "";
       position: fixed;
@@ -59,90 +63,145 @@
       z-index: 0;
     }
 
-    /* Top reading progress bar */
-    .progress-track {
+    /* Subtle top atmospheric wash (not a loud blurry blob) */
+    body::after {
+      content: "";
       position: fixed;
       top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: rgba(255, 255, 255, 0.04);
-      z-index: 50;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--grad);
-      box-shadow: 0 0 12px rgba(29, 242, 156, 0.55);
-      transition: width 0.08s linear;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 960px;
+      height: 420px;
+      background: radial-gradient(ellipse at 50% -10%, rgba(29, 242, 156, 0.08), rgba(56, 189, 248, 0.04) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .wrap {
+    /* Top Bar */
+    .topbar {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 10, 15, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neon-green);
+      box-shadow: 0 0 10px rgba(29, 242, 156, 0.7);
+      flex-shrink: 0;
+    }
+
+    .topbar-note {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Layout */
+    .container {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Minimal Top Bar */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 0 8px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .topbar-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-soft);
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
-    }
-
     section {
-      padding: 60px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    section:last-of-type {
-      border-bottom: none;
+      padding: 72px 0;
     }
 
-    /* Hero */
-    .hero {
-      padding: 56px 0 68px;
-      border-bottom: 1px solid var(--line);
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
     }
 
+    /* Typography helpers */
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: rgba(29, 242, 156, 0.08);
-      border: 1px solid rgba(29, 242, 156, 0.25);
-      color: var(--green);
       font-family: var(--mono);
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 16px;
+      height: 1px;
+      background: var(--neon-blue);
+      opacity: 0.7;
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 5.2vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: var(--text);
       margin-bottom: 24px;
     }
 
+    /* Hero */
+    .hero {
+      min-height: calc(100svh - 58px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 64px 0 80px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--neon-green);
+      background: rgba(29, 242, 156, 0.06);
+      border: 1px solid rgba(29, 242, 156, 0.22);
+      margin-bottom: 28px;
+    }
+
     .hero h1 {
-      font-size: clamp(2.35rem, 9vw, 3.85rem);
+      font-size: clamp(2.4rem, 8.8vw, 4rem);
       font-weight: 800;
       line-height: 1.08;
       letter-spacing: -0.04em;
@@ -157,16 +216,18 @@
     }
 
     .hero-sub {
-      font-size: 1.12rem;
-      color: var(--text-soft);
-      margin-bottom: 32px;
-      max-width: 56ch;
+      font-size: clamp(1.05rem, 3.2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 38px;
+      line-height: 1.72;
     }
 
     .hero-actions {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
     }
 
     /* Buttons */
@@ -176,16 +237,16 @@
       justify-content: center;
       gap: 10px;
       width: 100%;
-      min-height: 54px;
-      padding: 14px 24px;
-      border-radius: 12px;
+      padding: 15px 26px;
+      border-radius: 10px;
       font-family: var(--sans);
       font-size: 1rem;
       font-weight: 700;
+      letter-spacing: -0.01em;
       text-decoration: none;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      border: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .btn:active {
@@ -193,279 +254,332 @@
     }
 
     .btn-ghost {
-      background: var(--surface);
+      background: rgba(56, 189, 248, 0.05);
       color: var(--text);
-      border-color: var(--line-strong);
+      border: 1px solid rgba(56, 189, 248, 0.35);
     }
+
     .btn-ghost:hover {
-      border-color: var(--blue);
-      background: rgba(56, 189, 248, 0.08);
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.6);
+      transform: translateY(-2px);
     }
 
     .btn-primary {
       background: var(--grad);
-      color: #03110c;
-      font-weight: 800;
-      box-shadow: 0 8px 30px -6px rgba(29, 242, 156, 0.45);
+      color: #031015;
+      box-shadow: 0 8px 28px rgba(29, 242, 156, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
+
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 36px -4px rgba(56, 189, 248, 0.55);
+      box-shadow: 0 12px 36px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
-    .hero-meta {
-      margin-top: 20px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
     }
 
-    /* Section Headings */
-    .sec-tag {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 10px;
+    .btn-primary:hover svg {
+      transform: translateX(3px);
     }
 
-    h2 {
-      font-size: clamp(1.65rem, 6vw, 2.25rem);
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.03em;
-      margin-bottom: 22px;
+    .btn-ghost:hover svg {
+      transform: translateY(2px);
     }
 
-    /* Problem Storytelling */
-    .story-list {
+    /* Story Cards */
+    .story-grid {
       display: flex;
       flex-direction: column;
       gap: 14px;
+      margin-bottom: 28px;
     }
 
     .story-card {
       position: relative;
-      padding: 20px 20px 20px 22px;
-      border-radius: 14px;
+      padding: 22px 24px 22px 58px;
+      border-radius: 12px;
       background: var(--surface);
-      border: 1px solid var(--line);
-      font-size: 1.07rem;
+      border: 1px solid var(--border);
+      font-size: 1.06rem;
       color: var(--text-soft);
+      line-height: 1.65;
     }
 
     .story-card::before {
-      content: "";
+      content: attr(data-index);
       position: absolute;
-      left: 0;
-      top: 16px;
-      bottom: 16px;
-      width: 3px;
-      border-radius: 0 4px 4px 0;
-      background: var(--blue);
+      left: 22px;
+      top: 25px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--neon-blue);
     }
 
     .story-card.highlight {
-      background: var(--surface-2);
-      border-color: rgba(29, 242, 156, 0.28);
+      border-color: rgba(29, 242, 156, 0.24);
+      background: linear-gradient(180deg, rgba(29, 242, 156, 0.04), var(--surface));
       color: var(--text);
       font-weight: 600;
     }
+
     .story-card.highlight::before {
-      background: var(--green);
+      color: var(--neon-green);
     }
 
-    /* Terminal-style honesty confession (subtle dev aesthetic) */
-    .reality-box {
-      margin-top: 22px;
-      border-radius: 14px;
-      background: #070c16;
-      border: 1px solid var(--line-strong);
+    /* Terminal honesty log */
+    .terminal {
+      border-radius: 12px;
+      background: #080c12;
+      border: 1px solid var(--border-strong);
       overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    .reality-head {
+
+    .terminal-bar {
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border-bottom: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      color: var(--muted);
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom: 1px solid var(--border);
     }
-    .dot {
+
+    .terminal-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .terminal-dots span {
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: #334155;
+      background: rgba(148, 163, 184, 0.25);
     }
-    .dot.r { background: #f87171; }
-    .dot.y { background: #fbbf24; }
-    .dot.g { background: #34d399; }
-    .reality-body {
-      padding: 18px 18px 20px;
-      font-size: 1rem;
-      color: var(--text-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .reality-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
+
+    .terminal-title {
       font-family: var(--mono);
-      font-size: 0.88rem;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed var(--line);
+      font-size: 0.75rem;
+      color: var(--muted);
     }
-    .reality-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+
+    .terminal-body {
+      padding: 20px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.85;
+      color: var(--text-soft);
+      overflow-x: auto;
     }
-    .k { color: var(--muted); }
-    .v-bad { color: #fca5a5; font-weight: 700; text-align: right; }
-    .v-good { color: var(--green); font-weight: 700; text-align: right; }
+
+    .log-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .log-key {
+      color: var(--neon-blue);
+      min-width: 112px;
+      flex-shrink: 0;
+    }
+
+    .log-val-warn {
+      color: var(--danger);
+    }
+
+    .log-val-ok {
+      color: var(--neon-green);
+    }
+
+    .log-comment {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .log-comment strong {
+      color: var(--text);
+      font-weight: 600;
+    }
 
     /* Turning Point */
-    .turning {
-      padding: 28px 24px;
-      border-radius: 18px;
-      background: linear-gradient(155deg, rgba(29, 242, 156, 0.08), rgba(56, 189, 248, 0.05) 55%, var(--surface));
-      border: 1px solid rgba(29, 242, 156, 0.32);
-    }
-    .turning p {
-      font-size: 1.15rem;
-      font-weight: 500;
+    .turning-box {
+      padding: 30px 26px;
+      border-radius: 14px;
+      background: linear-gradient(155deg, rgba(29, 242, 156, 0.06), rgba(12, 17, 24, 0.95) 60%);
+      border: 1px solid rgba(29, 242, 156, 0.25);
+      font-size: clamp(1.08rem, 3.2vw, 1.2rem);
       color: var(--text);
-    }
-    .turning p + p {
-      margin-top: 14px;
-      font-size: 1.03rem;
-      color: var(--text-soft);
-      font-weight: 400;
+      line-height: 1.72;
+      margin-bottom: 24px;
     }
 
-    /* Compare: Mode Penonton vs Mode Pemain */
-    .compare {
+    .compare-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
-      margin-top: 24px;
     }
-    .cmp-col {
-      padding: 18px 20px;
-      border-radius: 14px;
+
+    .compare-card {
+      padding: 20px 22px;
+      border-radius: 12px;
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
     }
-    .cmp-col.pro {
-      border-color: rgba(29, 242, 156, 0.35);
-      background: rgba(29, 242, 156, 0.04);
+
+    .compare-card.player {
+      border-color: rgba(29, 242, 156, 0.28);
+      background: rgba(29, 242, 156, 0.035);
     }
-    .cmp-title {
+
+    .compare-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-family: var(--mono);
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       margin-bottom: 10px;
-      color: #fca5a5;
     }
-    .cmp-col.pro .cmp-title {
-      color: var(--green);
+
+    .compare-card.spectator .compare-head {
+      color: var(--muted);
     }
-    .cmp-col ul {
+
+    .compare-card.player .compare-head {
+      color: var(--neon-green);
+    }
+
+    .compare-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 0.98rem;
+      gap: 7px;
+      font-size: 0.95rem;
       color: var(--text-soft);
     }
 
-    /* Benefits */
-    .product-lead {
-      font-size: 1.06rem;
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .mark-x {
+      font-family: var(--mono);
+      color: var(--danger);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .mark-ok {
+      font-family: var(--mono);
+      color: var(--neon-green);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Product & Benefit Cards */
+    .product-sub {
       color: var(--muted);
-      margin-top: -10px;
-      margin-bottom: 24px;
+      font-size: 1.05rem;
+      margin-top: -12px;
+      margin-bottom: 28px;
     }
 
     .benefit-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
 
-    .benefit {
-      display: flex;
-      align-items: flex-start;
+    .benefit-card {
+      display: grid;
+      grid-template-columns: 44px 1fr;
       gap: 14px;
-      padding: 18px 20px;
-      border-radius: 14px;
+      align-items: start;
+      padding: 20px 22px;
+      border-radius: 12px;
       background: var(--surface);
-      border: 1px solid var(--line);
-      font-size: 1.04rem;
-      color: var(--text);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .benefit-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
     }
 
     .benefit-num {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--green);
-      background: rgba(29, 242, 156, 0.1);
-      border: 1px solid rgba(29, 242, 156, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
       border-radius: 8px;
-      padding: 4px 8px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* Pricing Box */
-    .price-card {
-      padding: 32px 24px;
-      border-radius: 20px;
-      background: linear-gradient(180deg, #0d1629, #080d18);
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      text-align: center;
-      box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.75);
-    }
-
-    .price-tag {
-      display: inline-block;
       font-family: var(--mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--blue);
-      background: rgba(56, 189, 248, 0.1);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--neon-green);
+      background: rgba(29, 242, 156, 0.07);
+      border: 1px solid rgba(29, 242, 156, 0.2);
+    }
+
+    .benefit-text {
+      font-size: 1.02rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+      padding-top: 4px;
+    }
+
+    /* Price Box */
+    .price-box {
+      position: relative;
+      padding: 36px 26px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, var(--surface-elevated), #090e16);
       border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .price-box::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 20%;
+      right: 20%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon-green), var(--neon-blue), transparent);
     }
 
     .price-old {
-      font-size: 1.15rem;
+      font-family: var(--mono);
+      font-size: 1rem;
       color: var(--muted);
       text-decoration: line-through;
+      margin-bottom: 6px;
     }
 
-    .price-now {
-      font-size: clamp(2.5rem, 10vw, 3.35rem);
+    .price-new {
+      font-size: clamp(2.5rem, 9vw, 3.4rem);
       font-weight: 800;
       letter-spacing: -0.04em;
-      line-height: 1.1;
-      margin: 4px 0 8px;
+      line-height: 1.05;
       background: var(--grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -473,16 +587,11 @@
     }
 
     .price-note {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--green);
-      margin-bottom: 24px;
-    }
-
-    .price-foot {
-      margin-top: 12px;
+      font-family: var(--mono);
       font-size: 0.85rem;
-      color: var(--muted);
+      font-weight: 500;
+      color: var(--neon-green);
+      margin: 12px 0 28px;
     }
 
     /* FAQ */
@@ -493,22 +602,23 @@
     }
 
     .faq-item {
-      border-radius: 14px;
+      border-radius: 12px;
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       transition: border-color 0.2s ease;
     }
+
     .faq-item.open {
-      border-color: rgba(29, 242, 156, 0.35);
+      border-color: var(--border-strong);
     }
 
-    .faq-btn {
+    .faq-q {
       width: 100%;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 18px 20px;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 22px;
       background: transparent;
       border: none;
       color: var(--text);
@@ -520,53 +630,84 @@
     }
 
     .faq-icon {
-      font-family: var(--mono);
-      font-size: 1.25rem;
-      color: var(--green);
-      line-height: 1;
-      transition: transform 0.2s ease;
+      position: relative;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
     }
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
+
+    .faq-icon::before,
+    .faq-icon::after {
+      content: "";
+      position: absolute;
+      background: var(--neon-green);
+      border-radius: 2px;
+      transition: transform 0.22s ease, opacity 0.22s ease;
     }
 
-    .faq-panel {
+    .faq-icon::before {
+      top: 8px;
+      left: 1px;
+      right: 1px;
+      height: 2px;
+    }
+
+    .faq-icon::after {
+      left: 8px;
+      top: 1px;
+      bottom: 1px;
+      width: 2px;
+    }
+
+    .faq-item.open .faq-icon::after {
+      transform: rotate(90deg);
+      opacity: 0;
+    }
+
+    .faq-a {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.24s ease;
+      transition: grid-template-rows 0.25s ease;
     }
-    .faq-item.open .faq-panel {
+
+    .faq-a-inner {
+      overflow: hidden;
+      padding: 0 22px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      transition: padding 0.25s ease;
+    }
+
+    .faq-item.open .faq-a {
       grid-template-rows: 1fr;
     }
-    .faq-inner {
-      overflow: hidden;
-    }
-    .faq-inner p {
-      padding: 0 20px 18px;
-      color: var(--text-soft);
-      font-size: 1rem;
+
+    .faq-item.open .faq-a-inner {
+      padding: 0 22px 20px;
     }
 
     /* Closing */
     .closing {
       text-align: center;
-      padding: 68px 0 56px;
+      padding: 80px 0 64px;
     }
 
-    .closing-copy {
-      font-size: clamp(1.22rem, 4.8vw, 1.55rem);
+    .closing p {
+      font-size: clamp(1.22rem, 4.2vw, 1.55rem);
       font-weight: 700;
-      line-height: 1.45;
       letter-spacing: -0.02em;
-      margin-bottom: 28px;
+      line-height: 1.48;
+      max-width: 580px;
+      margin: 0 auto 32px;
+      color: var(--text);
     }
 
     footer {
-      text-align: center;
+      border-top: 1px solid var(--border);
       padding: 28px 0 48px;
-      border-top: 1px solid var(--line);
-      font-size: 0.9rem;
+      text-align: center;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
@@ -574,248 +715,262 @@
     .reveal {
       opacity: 0;
       transform: translateY(16px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal.in {
+
+    .reveal.in-view {
       opacity: 1;
       transform: translateY(0);
     }
 
     @media (min-width: 600px) {
-      .hero-actions {
-        flex-direction: row;
-      }
-      .hero-actions .btn {
-        width: auto;
-      }
-      .compare {
-        grid-template-columns: 1fr 1fr;
-      }
+      .hero-actions .btn,
       .closing .btn {
         width: auto;
-        min-width: 280px;
+        min-width: 260px;
+      }
+
+      .compare-grid {
+        grid-template-columns: 1fr 1fr;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .btn,
+      .benefit-card,
+      .faq-a,
+      .faq-a-inner,
+      .faq-icon::before,
+      .faq-icon::after {
+        transition: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="progress-track" aria-hidden="true">
-    <div class="progress-bar" id="progressBar"></div>
-  </div>
-
-  <div class="wrap">
-    <nav class="topbar" aria-label="Brand">
-      <div class="topbar-brand">
-        <span class="status-dot"></span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="status-dot" aria-hidden="true"></span>
         <span>otwfinancialfreedom</span>
-      </div>
-      <span>catatan jujur</span>
-    </nav>
+      </a>
+      <span class="topbar-note">catatan jujur</span>
+    </div>
+  </header>
 
-    <!-- HERO -->
-    <header class="hero">
-      <div class="eyebrow">bukan iklan TV · bukan motivator</div>
+  <main class="container" id="top">
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="hero-tag">bukan iklan tv / murni cerita gua</div>
       <h1>Skill lu ada.<br /><span class="accent">Duitnya mana?</span></h1>
-      <p class="hero-sub">
-        Gua dulu juga gitu — jago ini-itu tapi dompet tetep tipis. Ternyata masalahnya bukan di skill lu. Lu cuma belum tau cara jualnya.
-      </p>
+      <p class="hero-sub">Gua dulu juga gitu — jago ini-itu tapi dompet tetep tipis. Ternyata masalahnya bukan di skill lu. Lu cuma belum tau cara jualnya.</p>
       <div class="hero-actions">
-        <a href="#masalah" class="btn btn-ghost">Liat Dulu Ceritanya ↓</a>
+        <a href="#masalah" class="btn btn-ghost">
+          <span>Liat Dulu Ceritanya</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14" />
+            <path d="m19 12-7 7-7-7" />
+          </svg>
+        </a>
       </div>
-      <div class="hero-meta">
-        <span>⏱ baca 2 menit</span>
-        <span>·</span>
-        <span>💸 no modal jutaan</span>
-        <span>·</span>
-        <span>🎯 langsung praktek</span>
-      </div>
-    </header>
+    </section>
 
-    <!-- MASALAH MEREKA -->
+    <div class="divider"></div>
+
+    <!-- 2. MASALAH MEREKA -->
     <section id="masalah" class="reveal">
-      <div class="sec-tag">01 / jujur-jujuran dulu</div>
+      <div class="eyebrow">jujur-jujuran dulu</div>
       <h2>Pernah ngerasa kayak gini nggak?</h2>
 
-      <div class="story-list">
-        <div class="story-card">
+      <div class="story-grid">
+        <div class="story-card" data-index="01">
           Lu pernah nggak: udah bikin karya, udah belajar ini-itu, tapi yang ngeliat cuma temen sekelas?
         </div>
-        <div class="story-card">
+        <div class="story-card" data-index="02">
           Lu scroll liat orang seumuran lu pamer cuan, terus mikir &ldquo;kok bisa ya?&rdquo; — sambil tutup HP lagi.
         </div>
-        <div class="story-card highlight">
+        <div class="story-card highlight" data-index="03">
           Masalahnya bukan lu males. Nggak ada yang pernah ngasih tau caranya mulai dari nol.
         </div>
       </div>
 
-      <!-- Cerita tambahan relate: Illusion of Progress + FA506NFR nganggur -->
-      <div class="reality-box">
-        <div class="reality-head">
-          <span class="dot r"></span>
-          <span class="dot y"></span>
-          <span class="dot g"></span>
-          <span>tamparan_realita.log</span>
+      <div class="terminal" aria-label="Catatan jujur">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="terminal-title">tamparan_realita.log</div>
         </div>
-        <div class="reality-body">
-          <p>
-            Jujur aja, gua sendiri sempet kena jebakan <strong>&ldquo;ide 100, aksi 0&rdquo;</strong>. Nonton video motivasi berjam-jam, berasa udah naik level, padahal produk belum ada dan konten belum di-upload.
-          </p>
-          <div class="reality-row">
-            <span class="k">alat di meja</span>
-            <span class="v-good">laptop kenceng + WiFi unlimited</span>
+        <div class="terminal-body">
+          <div class="log-row">
+            <span class="log-key">ide</span>
+            <span class="log-val-ok">100</span>
           </div>
-          <div class="reality-row">
-            <span class="k">status aksi</span>
-            <span class="v-bad">0 besar · sibuk mikir doang</span>
+          <div class="log-row">
+            <span class="log-key">aksi</span>
+            <span class="log-val-warn">0 (wacana mulu)</span>
           </div>
-          <p style="font-size: 0.94rem; color: var(--muted);">
-            Malu sih, pas liat orang yang cuma modal HP kentang sama kuota pas-pasan aja udah bisa jalan duluan dan dapet pembeli pertama.
-          </p>
+          <div class="log-row">
+            <span class="log-key">gejala</span>
+            <span>the illusion of progress / productive procrastination</span>
+          </div>
+          <div class="log-row">
+            <span class="log-key">modal</span>
+            <span>laptop kenceng FA506NFR + WiFi unlimited</span>
+          </div>
+          <div class="log-row">
+            <span class="log-key">hasil</span>
+            <span class="log-val-warn">0 besar</span>
+          </div>
+          <div class="log-comment">
+            Orang lain modal HP kentang + kuota pas-pasan aja udah ada yang pecah telor. <strong>Gua yang modal di atas mereka masih stuck di teori? Malu sendiri, jujur.</strong>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TITIK BALIK KITA -->
+    <!-- 3. TITIK BALIK KITA -->
     <section id="titik-balik" class="reveal">
-      <div class="sec-tag">02 / titik baliknya</div>
-      <div class="turning">
-        <p>
-          Gua juga pernah di posisi itu. Sampai gua nemu satu pola: yang cuan itu bukan yang paling jago, tapi yang paling dulu mulai jualan. Jadi gua rangkum caranya, biar lu nggak perlu trial-error kayak gua.
-        </p>
-        <p>
-          Nggak perlu nunggu sempurna, nggak perlu nambah 50 video motivasi lagi. Lu cuma butuh <strong>1 rute jelas</strong> biar keluar dari fase nonton doang dan beneran mulai produksi.
-        </p>
+      <div class="eyebrow">titik baliknya</div>
+      <div class="turning-box">
+        Gua juga pernah di posisi itu. Sampai gua nemu satu pola: yang cuan itu bukan yang paling jago, tapi yang paling dulu mulai jualan. Jadi gua rangkum caranya, biar lu nggak perlu trial-error kayak gua.
       </div>
 
-      <div class="compare">
-        <div class="cmp-col">
-          <div class="cmp-title">× Mode Penonton</div>
-          <ul>
-            <li>— Nonton teori tiap malam</li>
-            <li>— Ide numpuk, eksekusi nol</li>
-            <li>— Nunggu &ldquo;siap&rdquo; baru mulai</li>
+      <div class="compare-grid">
+        <div class="compare-card spectator">
+          <div class="compare-head">Mode Penonton</div>
+          <ul class="compare-list">
+            <li><span class="mark-x">x</span><span>Nonton teori terus, ngerasa udah maju</span></li>
+            <li><span class="mark-x">x</span><span>Ide numpuk di kepala, produk nol</span></li>
+            <li><span class="mark-x">x</span><span>Nunggu siap 100%, ujungnya nggak mulai</span></li>
           </ul>
         </div>
-        <div class="cmp-col pro">
-          <div class="cmp-title">✓ Mode Pemain</div>
-          <ul>
-            <li>— Ikut langkah harian 7 hari</li>
-            <li>— Rilis karya, bukan wacana</li>
-            <li>— Belajar sambil jalan di lapangan</li>
+        <div class="compare-card player">
+          <div class="compare-head">Mode Pemain</div>
+          <ul class="compare-list">
+            <li><span class="mark-ok">+</span><span>Berhenti konsumsi berlebih, mulai produksi</span></li>
+            <li><span class="mark-ok">+</span><span>Ikutin langkah harian yang jelas 7 hari</span></li>
+            <li><span class="mark-ok">+</span><span>Rilis dulu, rapiin sambil jalan</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- SOLUSI DARI KITA -->
+    <div class="divider"></div>
+
+    <!-- 4. SOLUSI DARI KITA -->
     <section id="solusi" class="reveal">
-      <div class="sec-tag">03 / solusi dari gua</div>
+      <div class="eyebrow">solusi yang gua bagi</div>
       <h2>7 Hari Jago Jualan Produk Digital</h2>
-      <p class="product-lead">Panduan praktek, bukan teori.</p>
+      <p class="product-sub">Panduan praktek, bukan teori.</p>
 
       <div class="benefit-grid">
-        <div class="benefit">
-          <span class="benefit-num">01</span>
-          <div>7 hari, bukan 7 bulan. Langsung praktek, nggak ada teori bertele-tele.</div>
+        <div class="benefit-card">
+          <div class="benefit-num">01</div>
+          <div class="benefit-text">7 hari, bukan 7 bulan. Langsung praktek, nggak ada teori bertele-tele.</div>
         </div>
-        <div class="benefit">
-          <span class="benefit-num">02</span>
-          <div>Modal HP doang cukup. Nggak perlu laptop dewa atau modal jutaan.</div>
+        <div class="benefit-card">
+          <div class="benefit-num">02</div>
+          <div class="benefit-text">Modal HP doang cukup. Nggak perlu laptop dewa atau modal jutaan.</div>
         </div>
-        <div class="benefit">
-          <span class="benefit-num">03</span>
-          <div>Nggak jalan sendirian. Ada langkah harian yang jelas, tinggal ikutin.</div>
+        <div class="benefit-card">
+          <div class="benefit-num">03</div>
+          <div class="benefit-text">Nggak jalan sendirian. Ada langkah harian yang jelas, tinggal ikutin.</div>
         </div>
       </div>
 
-      <div class="price-card">
-        <div class="price-tag">AKSES PENUH · 7 HARI PRAKTEK</div>
+      <div class="price-box">
         <div class="price-old">Rp350.000</div>
-        <div class="price-now">Rp147.000</div>
+        <div class="price-new">Rp147.000</div>
         <div class="price-note">sekali bayar, akses selamanya</div>
         <a href="https://lynk.id/otwfinancialfreedom" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          Gua Mau Mulai Sekarang →
+          <span>Gua Mau Mulai Sekarang</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
         </a>
-        <div class="price-foot">checkout resmi lewat halaman lynk.id/otwfinancialfreedom</div>
       </div>
     </section>
 
-    <!-- FAQ JUJUR -->
+    <div class="divider"></div>
+
+    <!-- 5. FAQ JUJUR -->
     <section id="faq" class="reveal">
-      <div class="sec-tag">04 / faq jujur</div>
-      <h2>Yang biasanya lu tanyain dulu</h2>
+      <div class="eyebrow">faq jujur</div>
+      <h2>Mungkin lu masih kepikiran ini</h2>
 
       <div class="faq-list">
         <div class="faq-item open">
-          <button class="faq-btn" type="button" aria-expanded="true">
+          <button class="faq-q" type="button" aria-expanded="true">
             <span>Ini scam nggak sih?</span>
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true"></span>
           </button>
-          <div class="faq-panel">
-            <div class="faq-inner">
-              <p>Bukan. Kelas resmi yang udah dipake ribuan orang. Ragu? Mulai dari yang gratis dulu di halaman gua.</p>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Bukan. Kelas resmi yang udah dipake ribuan orang. Ragu? Mulai dari yang gratis dulu di halaman gua.
             </div>
           </div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-btn" type="button" aria-expanded="false">
+          <button class="faq-q" type="button" aria-expanded="false">
             <span>Gua gaptek, bisa ngikut?</span>
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true"></span>
           </button>
-          <div class="faq-panel">
-            <div class="faq-inner">
-              <p>Bisa. Materinya emang dibuat buat yang baru mulai, bukan buat yang udah jago.</p>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Bisa. Materinya emang dibuat buat yang baru mulai, bukan buat yang udah jago.
             </div>
           </div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-btn" type="button" aria-expanded="false">
+          <button class="faq-q" type="button" aria-expanded="false">
             <span>Kalo nggak cocok gimana?</span>
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true"></span>
           </button>
-          <div class="faq-panel">
-            <div class="faq-inner">
-              <p>Coba 7 harinya dulu. Kalo nggak nambah ilmu, itu PR buat gua juga.</p>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Coba 7 harinya dulu. Kalo nggak nambah ilmu, itu PR buat gua juga.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PENUTUP -->
+    <div class="divider"></div>
+
+    <!-- 6. PENUTUP -->
     <section class="closing reveal" id="penutup">
-      <p class="closing-copy">
-        Lu bisa tutup halaman ini dan besok semuanya sama aja. Atau mulai hari ini, dan 7 hari lagi lu udah punya jawaban sendiri. Pilihan di lu.
-      </p>
+      <p>Lu bisa tutup halaman ini dan besok semuanya sama aja. Atau mulai hari ini, dan 7 hari lagi lu udah punya jawaban sendiri. Pilihan di lu.</p>
       <a href="https://lynk.id/otwfinancialfreedom" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        Gua Mau Mulai Sekarang →
+        <span>Gua Mau Mulai Sekarang</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
       </a>
     </section>
 
     <footer>
       Dibikin sama mahasiswa biasa yang lagi belajar jualan — sama kayak lu.
     </footer>
-  </div>
+  </main>
 
   <script>
-    // Top reading progress bar
-    const progressBar = document.getElementById('progressBar');
-    window.addEventListener('scroll', () => {
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
-      progressBar.style.width = pct + '%';
-    }, { passive: true });
-
-    // Accessible FAQ accordion
-    document.querySelectorAll('.faq-btn').forEach((btn) => {
+    const faqButtons = document.querySelectorAll('.faq-q');
+    faqButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const item = btn.closest('.faq-item');
         const isOpen = item.classList.toggle('open');
@@ -823,17 +978,23 @@
       });
     });
 
-    // Subtle scroll reveal
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealItems.forEach((el) => observer.observe(el));
+    } else {
+      revealItems.forEach((el) => el.classList.add('in-view'));
+    }
   </script>
 </body>
 </html>
